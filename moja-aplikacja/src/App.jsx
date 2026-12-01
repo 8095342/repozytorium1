@@ -43,6 +43,8 @@ function App() {
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('Wszystko')
   const [sort, setSort] = useState('popular')
+  const [minPrice, setMinPrice] = useState('')
+  const [maxPrice, setMaxPrice] = useState('')
   const [favorites, setFavorites] = useState([])
   const [cart, setCart] = useState({})
   const [cartOpen, setCartOpen] = useState(false)
@@ -52,13 +54,15 @@ function App() {
     const filtered = products.filter((product) => {
       const matchesCategory = category === 'Wszystko' || product.category === category
       const matchesQuery = `${product.name} ${product.brand} ${product.category}`.toLowerCase().includes(query.toLowerCase())
-      return matchesCategory && matchesQuery
+      const matchesMinPrice = minPrice === '' || product.price >= Number(minPrice)
+      const matchesMaxPrice = maxPrice === '' || product.price <= Number(maxPrice)
+      return matchesCategory && matchesQuery && matchesMinPrice && matchesMaxPrice
     })
 
     if (sort === 'price-low') return filtered.sort((a, b) => a.price - b.price)
     if (sort === 'price-high') return filtered.sort((a, b) => b.price - a.price)
     return filtered
-  }, [category, query, sort])
+  }, [category, maxPrice, minPrice, query, sort])
 
   const cartCount = Object.values(cart).reduce((sum, quantity) => sum + quantity, 0)
   const cartTotal = products.reduce((sum, product) => sum + product.price * (cart[product.id] || 0), 0)
@@ -129,7 +133,14 @@ function App() {
             <div className="category-tabs" role="tablist" aria-label="Filtruj kategorię">
               {categories.map((item) => <button key={item.name} role="tab" aria-selected={category === item.name} className={category === item.name ? 'category-tab active' : 'category-tab'} onClick={() => setCategory(item.name)}><span>{item.mark}</span>{item.name}</button>)}
             </div>
-            <label className="sort-select"><ArrowDownWideNarrow size={16} /><span className="sr-only">Sortuj produkty</span><select value={sort} onChange={(event) => setSort(event.target.value)}><option value="popular">Polecane</option><option value="price-low">Cena: od najniższej</option><option value="price-high">Cena: od najwyższej</option></select><ChevronDown size={14} /></label>
+            <div className="catalog-controls">
+              <div className="price-filter" role="group" aria-label="Filtruj cenę">
+                <label>od <input type="number" min="0" step="1" value={minPrice} onChange={(event) => setMinPrice(event.target.value)} placeholder="min" aria-label="Cena od" /></label>
+                <label>do <input type="number" min="0" step="1" value={maxPrice} onChange={(event) => setMaxPrice(event.target.value)} placeholder="max" aria-label="Cena do" /></label>
+                <span>zł</span>
+              </div>
+              <label className="sort-select"><ArrowDownWideNarrow size={16} /><span className="sr-only">Sortuj produkty</span><select value={sort} onChange={(event) => setSort(event.target.value)}><option value="popular">Polecane</option><option value="price-low">Cena: od najniższej</option><option value="price-high">Cena: od najwyższej</option></select><ChevronDown size={14} /></label>
+            </div>
           </div>
 
           {visibleProducts.length ? <div className="product-grid">
@@ -150,9 +161,9 @@ function App() {
                 </div>
               </article>
             ))}
-          </div> : <div className="empty-results"><Search size={24} /><b>Nie znaleźliśmy takich produktów</b><span>Zmień kategorię lub wpisz inną frazę.</span><button onClick={() => { setQuery(''); setCategory('Wszystko') }}>Pokaż wszystkie produkty</button></div>}
+          </div> : <div className="empty-results"><Search size={24} /><b>Nie znaleźliśmy takich produktów</b><span>Zmień kategorię, cenę lub wpisz inną frazę.</span><button onClick={() => { setQuery(''); setCategory('Wszystko'); setMinPrice(''); setMaxPrice('') }}>Pokaż wszystkie produkty</button></div>}
 
-          <div className="catalog-foot"><span>Pokazujesz {visibleProducts.length} z {products.length} produktów</span><button onClick={() => { setCategory('Wszystko'); setQuery('') }}>Zobacz cały katalog <ArrowRight size={15} /></button></div>
+          <div className="catalog-foot"><span>Pokazujesz {visibleProducts.length} z {products.length} produktów</span><button onClick={() => { setCategory('Wszystko'); setQuery(''); setMinPrice(''); setMaxPrice('') }}>Zobacz cały katalog <ArrowRight size={15} /></button></div>
         </section>
 
       </main>

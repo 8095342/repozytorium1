@@ -340,6 +340,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 16px;
+  flex-wrap: wrap;
   margin: 27px 0 21px;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--line);
@@ -370,6 +371,10 @@
 .category-tab.active { color: #fff; border-color: var(--green); background: var(--green); }
 .category-tab.active > span { color: var(--lime); }
 
+.catalog-controls { display: flex; align-items: center; gap: 16px; }
+.price-filter { display: flex; align-items: center; gap: 7px; color: #718071; font-size: 11px; }
+.price-filter label { display: inline-flex; align-items: center; gap: 5px; }
+.price-filter input { width: 66px; height: 31px; padding: 0 7px; color: var(--ink); border: 1px solid #dfe4de; border-radius: 4px; background: #fff; font: inherit; font-size: 11px; }
 .sort-select { display: inline-flex; align-items: center; gap: 7px; flex: 0 0 auto; color: #718071; }
 .sort-select select { max-width: 150px; appearance: none; padding: 5px 0; color: #475349; border: 0; outline: 0; background: transparent; font: inherit; font-size: 11px; cursor: pointer; }
 
@@ -604,6 +609,9 @@
   .text-link { display: none; }
   .catalog-toolbar { align-items: flex-start; margin: 21px 0 16px; }
   .category-tabs { gap: 4px; }
+  .catalog-controls { width: 100%; justify-content: space-between; gap: 8px; }
+  .price-filter { gap: 5px; font-size: 10px; }
+  .price-filter input { width: 58px; height: 30px; padding: 0 5px; font-size: 10px; }
   .category-tab { min-height: 32px; gap: 5px; padding: 0 9px; font-size: 10px; }
   .category-tab > span { font-size: 13px; }
   .sort-select { gap: 4px; padding-top: 7px; }
